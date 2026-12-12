@@ -1,7 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<meta name="claude:viewport-fit-sides" content="cover">
-<!-- ===== RÉFÉRENCEMENT (SEO) ===== -->
-  <title>Oussema Balghouthi</title>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ===== RÉFÉRENCEMENT (SEO) ===== -->
+  <title>Oussema Balghouthi | Étudiant en Sciences Informatiques, développement web</title>
   <meta name="description" content="Portfolio d'Oussema Balghouthi, étudiant en première année de Sciences Informatiques à la Faculté des Sciences de Monastir (FSM), Tunisie. Développement web, Python, C, Linux, cybersécurité.">
   <meta name="keywords" content="Oussema Balghouthi, portfolio, étudiant informatique, Sciences Informatiques, FSM Monastir, développeur web, HTML, CSS, PHP, Python, C, Linux, cybersécurité, Tunisie">
   <meta name="author" content="Oussema Balghouthi">
@@ -51,6 +55,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
 <!-- ===== ÉCRAN D'ACCUEIL (bouton "Get in") ===== -->
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
   <div class="welcome-inner">
@@ -134,7 +141,7 @@
         <p class="langline reveal" style="--d:240ms"><span class="mono-label">Langues</span>Arabe (langue maternelle), français et anglais (niveau intermédiaire).</p>
         <ul class="stats" aria-label="En quelques chiffres" data-stagger>
           <li class="reveal"><strong>1<sup>re</sup></strong><span>année en Sciences Informatiques</span></li>
-          <li class="reveal"><strong>1</strong><span>certification : Linux Unhatched</span></li>
+          <li class="reveal"><strong>2</strong><span>certifications Cisco</span></li>
           <li class="reveal"><strong>3</strong><span>langues : arabe, français, anglais</span></li>
           <li class="reveal"><strong>5</strong><span>langages : Python, C, HTML, CSS, PHP</span></li>
         </ul>
@@ -365,14 +372,16 @@
   </section>
 
   <!-- ===== CERTIFICATIONS =====
-       Image : assets/images/certificates/linux-unhatched.webp
+       Images : assets/images/certificates/
        Lien du badge : js/main.js (SITE_CONFIG.certificate.badge) -->
   <section class="section" id="certifications">
     <div class="wrap">
       <h2 class="reveal">Certifications</h2>
       <div class="section-body">
-        <article class="cert-card reveal reveal-zoom">
-          <button type="button" class="cert-shot" id="cert-open" data-open-cert aria-label="Agrandir le certificat Linux Unhatched">
+        <div class="cert-stage reveal" id="cert-stage">
+          <div class="tv-scene"><div class="tv-tilt"><div class="tv-ring" id="tv-ring"></div></div></div>
+        <article class="cert-card">
+          <button type="button" class="cert-shot" data-open-cert aria-label="Agrandir le certificat Linux Unhatched">
             <img src="assets/images/certificates/linux-unhatched.webp" alt="Certificat Linux Unhatched décerné à Oussema Balghouthi, Cisco Networking Academy" width="1099" height="707" loading="lazy" decoding="async">
             <span class="cert-hint">Cliquer pour agrandir</span>
           </button>
@@ -387,6 +396,30 @@
             </div>
           </div>
         </article>
+
+        <article class="cert-card">
+          <button type="button" class="cert-shot" data-open-cert aria-label="Agrandir le certificat Introduction à la cybersécurité">
+            <img src="assets/images/certificates/intro-cybersecurite.webp" alt="Certificat Introduction à la cybersécurité décerné à Oussema Balghouthi, Cisco Networking Academy" width="1099" height="745" loading="lazy" decoding="async">
+            <span class="cert-hint">Cliquer pour agrandir</span>
+          </button>
+          <div class="cert-info">
+            <span class="mono-label">Certification · 4 déc. 2026</span>
+            <h3>Introduction à la cybersécurité</h3>
+            <p>Cisco Networking Academy. Bases de la cybersécurité : menaces, attaques et protection des données.</p>
+            <div class="actions">
+              <button type="button" class="btn btn-sm btn-primary" data-open-cert>Voir le certificat</button>
+              <a class="btn btn-sm" href="https://www.netacad.com/recognitions/verify/7849040b-470e-4962-aede-4273add19ef9" target="_blank" rel="noopener noreferrer">Vérifier en ligne ↗</a>
+              <a class="btn btn-sm is-pending" data-config="certificate.badgeCyber">Voir le badge <span class="soon">bientôt</span></a>
+            </div>
+          </div>
+        </article>
+        </div>
+        <div class="cert-nav" id="cert-nav" hidden>
+          <button type="button" class="cert-arrow" id="cert-prev" aria-label="Certification précédente">←</button>
+          <div class="cert-dots" id="cert-dots" role="tablist" aria-label="Choisir une certification"></div>
+          <span class="cert-count mono-label" id="cert-count" aria-live="polite"></span>
+          <button type="button" class="cert-arrow" id="cert-next" aria-label="Certification suivante">→</button>
+        </div>
       </div>
     </div>
   </section>
@@ -474,16 +507,16 @@
 </footer>
 
 <!-- ===== AGRANDISSEMENT DU CERTIFICAT ===== -->
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Certificat Linux Unhatched">
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Certificat">
   <div class="lb-inner">
     <img id="lb-img" alt="">
     <div class="lb-actions">
-      <a class="btn btn-primary" href="https://www.netacad.com/recognitions/verify/32c19e84-0855-4ebe-bff4-7997676c1326" target="_blank" rel="noopener noreferrer">Vérifier le certificat ↗</a>
+      <a class="btn btn-primary" id="lb-verify" href="#" target="_blank" rel="noopener noreferrer">Vérifier le certificat ↗</a>
       <button type="button" class="btn" id="lb-close">Fermer</button>
     </div>
   </div>
 </div>
 
 <script src="js/main.js"></script>
-
-</body></html>
+</body>
+</html>
